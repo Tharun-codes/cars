@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Used Cars Marketplace</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- --------------- LOGIN / REGISTER PAGE --------------- -->
+      <section id="login-page" class="page login-page">
+        <div class="auth-card">
+          <div class="auth-left">
+            <h1>Used Cars Marketplace</h1>
+            <p>Buy and sell pre-owned cars with ease.</p>
+          </div>
+
+          <div class="auth-right">
+            <h2>Welcome back</h2>
+            <p class="subtitle">Log in to continue</p>
+
+            <form id="login-form" class="stack">
+              <label>Email</label>
+              <input type="email" id="login-email" required />
+
+              <label>Password</label>
+              <input type="password" id="login-password" required />
+
+              <button type="submit">Login</button>
+            </form>
+
+            <div class="divider">
+              <span>or</span>
+            </div>
+
+            <h3>Create an account</h3>
+            <form id="register-form" class="stack">
+              <label>Name</label>
+              <input type="text" id="register-name" required />
+
+              <label>Email</label>
+              <input type="email" id="register-email" required />
+
+              <label>Password</label>
+              <input type="password" id="register-password" required />
+
+              <button type="submit" class="secondary-btn">Register</button>
+            </form>
+
+            <p id="auth-message" class="message"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- --------------- HOME PAGE --------------- -->
+      <section id="home-page" class="page hidden">
+        <header class="topbar">
+          <div class="topbar-left">
+            <span class="logo-dot"></span>
+            <span class="logo-text">Used Cars Marketplace</span>
+          </div>
+          <div class="topbar-right">
+            <span id="topbar-username"></span>
+            <button id="logout-btn" class="ghost-btn">Logout</button>
+          </div>
+        </header>
+
+        <main class="home-layout">
+          <div class="home-hero">
+            <h1>Hello, <span id="home-username"></span> 👋</h1>
+            <p>
+              What would you like to do today? Browse thousands of used cars or
+              list your own in just a few clicks.
+            </p>
+          </div>
+
+          <div class="home-options">
+            <button id="go-buy" class="option-card">
+              <div class="option-icon">🚗</div>
+              <h2>Buy Cars</h2>
+              <p>Search, filter and explore available listings.</p>
+            </button>
+
+            <button id="go-sell" class="option-card">
+              <div class="option-icon">💼</div>
+              <h2>Sell Cars</h2>
+              <p>Post a car in minutes and reach serious buyers.</p>
+            </button>
+          </div>
+        </main>
+      </section>
+
+      <!-- --------------- BUY PAGE --------------- -->
+      <section id="buy-page" class="page hidden">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="ghost-btn" id="back-from-buy">← Home</button>
+            <span class="logo-text">Buy Cars</span>
+          </div>
+          <div class="topbar-right">
+            <span id="buy-username"></span>
+            <button id="logout-btn-buy" class="ghost-btn">Logout</button>
+          </div>
+        </header>
+
+        <main class="content-layout">
+          <section class="panel wide">
+            <div class="panel-header">
+              <h2>Available Cars</h2>
+            </div>
+
+            <div class="filters">
+              <input
+                type="text"
+                id="search-input"
+                placeholder="Search by make, model, seller..."
+              />
+              <button id="search-clear" type="button">Clear</button>
+            </div>
+
+            <div id="cars-container" class="cards-container"></div>
+            <p id="list-message" class="message"></p>
+          </section>
+        </main>
+      </section>
+
+      <!-- --------------- SELL PAGE --------------- -->
+      <section id="sell-page" class="page hidden">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="ghost-btn" id="back-from-sell">← Home</button>
+            <span class="logo-text">Sell Cars</span>
+          </div>
+          <div class="topbar-right">
+            <span id="sell-username"></span>
+            <button id="logout-btn-sell" class="ghost-btn">Logout</button>
+          </div>
+        </header>
+
+        <main class="content-layout">
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Post a Car for Sale</h2>
+              <p>Fill in the details and publish your listing.</p>
+            </div>
+
+            <form id="car-form" class="grid-form">
+              <div class="form-group">
+                <label for="make">Make*</label>
+                <input type="text" id="make" required />
+              </div>
+              <div class="form-group">
+                <label for="model">Model*</label>
+                <input type="text" id="model" required />
+              </div>
+              <div class="form-group">
+                <label for="year">Year*</label>
+                <input type="number" id="year" min="1980" max="2099" required />
+              </div>
+              <div class="form-group">
+                <label for="price">Price (₹)*</label>
+                <input type="number" id="price" min="0" required />
+              </div>
+              <div class="form-group">
+                <label for="mileage">Mileage (km)*</label>
+                <input type="number" id="mileage" min="0" required />
+              </div>
+              <div class="form-group full">
+                <label for="description">Description</label>
+                <textarea id="description" rows="3"></textarea>
+              </div>
+              <div class="form-group">
+                <label for="seller_name">Seller Name*</label>
+                <input type="text" id="seller_name" required />
+              </div>
+              <div class="form-group">
+                <label for="seller_contact">Contact Info*</label>
+                <input
+                  type="text"
+                  id="seller_contact"
+                  placeholder="Phone or email"
+                  required
+                />
+              </div>
+              <div class="form-group full">
+                <label for="image_url">Image URL</label>
+                <input
+                  type="url"
+                  id="image_url"
+                  placeholder="https://example.com/car.jpg"
+                />
+              </div>
+
+              <div class="form-actions full">
+                <button type="submit">Post Car</button>
+                <p id="form-message" class="message"></p>
+              </div>
+            </form>
+          </section>
+        </main>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,477 @@
+/* ---------- GLOBAL ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: #020617;
+  color: #0f172a;
+}
+
+/* Utility */
+.hidden {
+  display: none !important;
+}
+
+.page {
+  min-height: 100vh;
+}
+
+/* ---------- LOGIN PAGE ---------- */
+
+.login-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  background: radial-gradient(circle at top, #1d4ed8 0, #020617 60%);
+}
+
+.auth-card {
+  max-width: 960px;
+  width: 100%;
+  background: #0b1220;
+  border-radius: 24px;
+  display: grid;
+  grid-template-columns: 1.2fr 1.4fr;
+  overflow: hidden;
+  box-shadow: 0 25px 70px rgba(15, 23, 42, 0.7);
+}
+
+@media (max-width: 900px) {
+  .auth-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+.auth-left {
+  padding: 36px 30px;
+  background: linear-gradient(145deg, #0f172a, #1e293b);
+  color: #e5e7eb;
+}
+
+.auth-left h1 {
+  font-size: 2.1rem;
+  letter-spacing: 0.06em;
+}
+
+.auth-left p {
+  margin-top: 10px;
+  color: #9ca3af;
+  max-width: 280px;
+}
+
+.auth-right {
+  background: #020617;
+  padding: 32px 32px 28px;
+  color: #e5e7eb;
+}
+
+.auth-right h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.auth-right .subtitle {
+  margin-top: 4px;
+  margin-bottom: 14px;
+  font-size: 0.9rem;
+  color: #9ca3af;
+}
+
+.auth-right h3 {
+  margin: 14px 0 8px;
+  font-size: 1rem;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+input,
+textarea {
+  border-radius: 999px;
+  border: 1px solid #1f2937;
+  padding: 9px 12px;
+  font-size: 0.9rem;
+  outline: none;
+  background: rgba(15, 23, 42, 0.9);
+  color: #e5e7eb;
+}
+
+textarea {
+  border-radius: 12px;
+  min-height: 80px;
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.4);
+}
+
+/* Buttons */
+
+button {
+  border: none;
+  border-radius: 999px;
+  padding: 9px 14px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  background: #2563eb;
+  color: #f9fafb;
+  transition: background 0.15s ease, transform 0.1s ease,
+    box-shadow 0.15s ease;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.5);
+}
+
+button:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 8px rgba(37, 99, 235, 0.4);
+}
+
+.secondary-btn {
+  background: #111827;
+  box-shadow: none;
+}
+
+.secondary-btn:hover {
+  background: #1f2937;
+}
+
+/* Divider */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 6px;
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #1f2937;
+}
+
+/* Messages */
+.message {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  min-height: 18px;
+  color: #9ca3af;
+}
+
+.message.error {
+  color: #f97373;
+}
+
+.message.success {
+  color: #4ade80;
+}
+
+/* ---------- TOP BAR (for app pages) ---------- */
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 40px;
+  background: #020617;
+  color: #e5e7eb;
+  border-bottom: 1px solid #111827;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #22c55e;
+}
+
+.logo-text {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #9ca3af;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+.ghost-btn {
+  background: transparent;
+  border-radius: 999px;
+  border: 1px solid #334155;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  box-shadow: none;
+}
+
+.ghost-btn:hover {
+  background: #111827;
+}
+
+/* ---------- HOME PAGE ---------- */
+
+#home-page,
+#buy-page,
+#sell-page {
+  background: #020617;
+  color: #e5e7eb;
+}
+
+.home-layout {
+  max-width: 1200px;
+  margin: 28px auto;
+  padding: 0 32px 40px;
+}
+
+.home-hero h1 {
+  font-size: 2rem;
+  margin-bottom: 6px;
+}
+
+.home-hero p {
+  color: #9ca3af;
+  max-width: 520px;
+}
+
+.home-options {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.option-card {
+  background: #020617;
+  border-radius: 16px;
+  padding: 18px 18px 16px;
+  border: 1px solid #111827;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.7);
+}
+
+.option-card .option-icon {
+  font-size: 1.6rem;
+}
+
+.option-card h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.option-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #9ca3af;
+}
+
+/* ---------- CONTENT PAGES (BUY/SELL) ---------- */
+
+.content-layout {
+  max-width: 1200px;
+  margin: 24px auto 40px;
+  padding: 0 32px;
+}
+
+.panel {
+  background: #020617;
+  border-radius: 18px;
+  padding: 18px 18px 20px;
+  border: 1px solid #111827;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.7);
+}
+
+.panel.wide {
+  min-height: 480px;
+}
+
+.panel-header h2 {
+  margin: 0 0 4px;
+  font-size: 1.2rem;
+}
+
+.panel-header p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #9ca3af;
+}
+
+/* Filters on Buy page */
+.filters {
+  display: flex;
+  gap: 10px;
+  margin: 14px 0 10px;
+}
+
+.filters input {
+  flex: 1;
+  border-radius: 999px;
+  border: 1px solid #1f2937;
+  padding: 8px 12px;
+  background: #020617;
+  color: #e5e7eb;
+  font-size: 0.9rem;
+}
+
+.filters button {
+  font-size: 0.85rem;
+  padding-inline: 14px;
+}
+
+/* Cars grid */
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.card {
+  background: #020617;
+  border-radius: 14px;
+  border: 1px solid #111827;
+  padding: 10px 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.card-price {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #22c55e;
+}
+
+.card-meta {
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.card-description {
+  font-size: 0.88rem;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.card-footer small {
+  font-size: 0.78rem;
+  color: #6b7280;
+}
+
+.card-footer button {
+  background: #ef4444;
+  box-shadow: none;
+  padding: 5px 10px;
+  font-size: 0.78rem;
+}
+
+.card-footer button:hover {
+  background: #b91c1c;
+}
+
+/* Sell form grid */
+.grid-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 18px;
+  margin-top: 10px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-group.full {
+  grid-column: 1 / -1;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.form-actions.full {
+  grid-column: 1 / -1;
+}
+
+/* Responsive tweaks */
+@media (max-width: 900px) {
+  .topbar {
+    padding-inline: 18px;
+  }
+
+  .home-layout,
+  .content-layout {
+    padding-inline: 18px;
+  }
+
+  .grid-form {
+    grid-template-columns: 1fr;
+  }
+}
